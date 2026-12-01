@@ -172,7 +172,7 @@ html, body {
 .overlay-quote-container {
   position: relative;
   height: 174px;
-  padding: 14px var(--quote-padding-right, 60px) 30px var(--quote-padding-left, 60px);
+  padding: 14px var(--quote-padding-right, 20px) 30px var(--quote-padding-left, 20px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

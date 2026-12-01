@@ -34,7 +34,7 @@ export const DEFAULT_OBS_RESOLUTION: Resolution = {
  * Mirrors the design system at the default 1080p OBS resolution.
  */
 const FALLBACK_FRAME: PresentationFrame = {
-  quoteWidth: 1800, // 1920 - 120 (60px padding on each side)
+  quoteWidth: 1880, // 1920 - 40 (20px padding on each side)
   quoteHeight: 174,
   fontFamily: '"Noto Serif", serif',
   fontSize: 50,
