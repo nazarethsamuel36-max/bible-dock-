@@ -289,119 +289,123 @@ export const BibleSearch: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ marginBottom: '8px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <textarea
-            readOnly
-            value={serviceInfo.general}
-            rows={1}
-            onFocus={(event) => event.currentTarget.select()}
-            style={{
-              flex: 1,
-              width: '100%',
-              minHeight: '38px',
-              padding: '10px 12px',
-              fontSize: '12px',
-              fontWeight: 600,
-              fontFamily: 'Inter, sans-serif',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-sm)',
-              color: 'var(--text-primary)',
-              resize: 'none',
-              outline: 'none',
-              lineHeight: 1.4,
-              boxSizing: 'border-box'
-            }}
-          />
-          <button
-            onClick={() => handleCopyText(serviceInfo.general, setIsCopiedGeneral)}
-            style={{
-              height: '38px',
-              padding: '0 12px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-sm)',
-              color: 'var(--text-primary)',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: 600,
-              transition: 'background 0.1s, border-color 0.1s'
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'var(--bg-hover)';
-              e.currentTarget.style.borderColor = 'var(--border-mid)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'var(--bg-card)';
-              e.currentTarget.style.borderColor = 'var(--border)';
-            }}
-            title="Copy general service title"
-          >
-            {isCopiedGeneral ? 'Copied!' : 'Copy'}
-          </button>
-        </div>
-      </div>
+      {!inputValue && (
+        <>
+          <div style={{ marginBottom: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <textarea
+                readOnly
+                value={serviceInfo.general}
+                rows={1}
+                onFocus={(event) => event.currentTarget.select()}
+                style={{
+                  flex: 1,
+                  width: '100%',
+                  minHeight: '38px',
+                  padding: '10px 12px',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  fontFamily: 'Inter, sans-serif',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  color: 'var(--text-primary)',
+                  resize: 'none',
+                  outline: 'none',
+                  lineHeight: 1.4,
+                  boxSizing: 'border-box'
+                }}
+              />
+              <button
+                onClick={() => handleCopyText(serviceInfo.general, setIsCopiedGeneral)}
+                style={{
+                  height: '38px',
+                  padding: '0 12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  color: 'var(--text-primary)',
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  transition: 'background 0.1s, border-color 0.1s'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'var(--bg-hover)';
+                  e.currentTarget.style.borderColor = 'var(--border-mid)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'var(--bg-card)';
+                  e.currentTarget.style.borderColor = 'var(--border)';
+                }}
+                title="Copy general service title"
+              >
+                {isCopiedGeneral ? 'Copied!' : 'Copy'}
+              </button>
+            </div>
+          </div>
 
-      <div style={{ marginBottom: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <textarea
-            readOnly
-            value={serviceInfo.withTime}
-            rows={1}
-            onFocus={(event) => event.currentTarget.select()}
-            style={{
-              flex: 1,
-              width: '100%',
-              minHeight: '38px',
-              padding: '10px 12px',
-              fontSize: '12px',
-              fontWeight: 600,
-              fontFamily: 'Inter, sans-serif',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-sm)',
-              color: 'var(--text-primary)',
-              resize: 'none',
-              outline: 'none',
-              lineHeight: 1.4,
-              boxSizing: 'border-box'
-            }}
-          />
-          <button
-            onClick={() => handleCopyText(serviceInfo.withTime, setIsCopiedTimeSpecific)}
-            style={{
-              height: '38px',
-              padding: '0 12px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-sm)',
-              color: 'var(--text-primary)',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: 600,
-              transition: 'background 0.1s, border-color 0.1s'
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'var(--bg-hover)';
-              e.currentTarget.style.borderColor = 'var(--border-mid)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'var(--bg-card)';
-              e.currentTarget.style.borderColor = 'var(--border)';
-            }}
-            title="Copy time-based service title"
-          >
-            {isCopiedTimeSpecific ? 'Copied!' : 'Copy'}
-          </button>
-        </div>
-      </div>
+          <div style={{ marginBottom: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <textarea
+                readOnly
+                value={serviceInfo.withTime}
+                rows={1}
+                onFocus={(event) => event.currentTarget.select()}
+                style={{
+                  flex: 1,
+                  width: '100%',
+                  minHeight: '38px',
+                  padding: '10px 12px',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  fontFamily: 'Inter, sans-serif',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  color: 'var(--text-primary)',
+                  resize: 'none',
+                  outline: 'none',
+                  lineHeight: 1.4,
+                  boxSizing: 'border-box'
+                }}
+              />
+              <button
+                onClick={() => handleCopyText(serviceInfo.withTime, setIsCopiedTimeSpecific)}
+                style={{
+                  height: '38px',
+                  padding: '0 12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-sm)',
+                  color: 'var(--text-primary)',
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  transition: 'background 0.1s, border-color 0.1s'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'var(--bg-hover)';
+                  e.currentTarget.style.borderColor = 'var(--border-mid)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'var(--bg-card)';
+                  e.currentTarget.style.borderColor = 'var(--border)';
+                }}
+                title="Copy time-based service title"
+              >
+                {isCopiedTimeSpecific ? 'Copied!' : 'Copy'}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Search Results */}
       {results.length > 0 && (
