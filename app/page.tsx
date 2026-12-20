@@ -331,7 +331,7 @@ export default function LandingPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
                   <strong style={{ color: '#fff' }}>1. Download &amp; Extract</strong>
                   <a
-                    href="https://github.com/nazarethsamuel36-max/WMBmessages/releases/download/v1.1.0/WMB-Bible-Offline.zip"
+                    href="https://github.com/nazarethsamuel36-max/WMBmessages/releases/download/v1.0.0/WMB-Bible-Offline.zip"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
