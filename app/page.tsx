@@ -6,6 +6,7 @@ import Link from 'next/link';
 export default function LandingPage() {
   const [copiedDock, setCopiedDock] = useState<boolean>(false);
   const [copiedOverlay, setCopiedOverlay] = useState<boolean>(false);
+  const [showOfflineModal, setShowOfflineModal] = useState<boolean>(false);
 
   const copyToClipboard = (text: string, setCopiedState: (v: boolean) => void) => {
     navigator.clipboard.writeText(text).then(() => {
@@ -26,7 +27,14 @@ export default function LandingPage() {
     };
   }, []);
 
-  const domain = 'https://hindienglishbible-dock.vercel.app';
+  const [domain, setDomain] = useState<string>('https://hindienglishbible-dock.vercel.app');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setDomain(window.location.origin);
+    }
+  }, []);
+
   const dockUrl = `${domain}/dock`;
   const overlayUrl = `${domain}/presentation`;
 
@@ -35,8 +43,42 @@ export default function LandingPage() {
       minHeight: '100vh',
       background: '#111113',
       padding: '40px 20px 60px',
-      fontFamily: 'Inter, system-ui, sans-serif',
+      fontFamily: "'Noto Sans', 'Noto Serif', sans-serif",
+      position: 'relative',
     }}>
+      {/* Top-Right Offline Download Button */}
+      <button
+        type="button"
+        onClick={() => setShowOfflineModal(true)}
+        title="Download for Offline Use"
+        aria-label="Download for Offline Use"
+        style={{
+          position: 'fixed',
+          top: '20px',
+          right: '20px',
+          zIndex: 50,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+          padding: '10px 14px',
+          borderRadius: '999px',
+          border: '1px solid rgba(255, 255, 255, 0.18)',
+          background: 'rgba(20, 20, 24, 0.85)',
+          color: '#f3f4f6',
+          cursor: 'pointer',
+          fontSize: '13px',
+          fontWeight: 600,
+          backdropFilter: 'blur(8px)',
+          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.3)',
+        }}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Offline</span>
+      </button>
       <div style={{
         maxWidth: '900px',
         width: '100%',
@@ -48,7 +90,8 @@ export default function LandingPage() {
           fontWeight: 800,
           color: '#fff',
           marginBottom: '12px',
-          letterSpacing: '-0.02em'
+          letterSpacing: '-0.02em',
+          fontFamily: "'Noto Serif', 'Noto Sans', serif",
         }}>
           Bible Dock
         </h1>
@@ -89,7 +132,7 @@ export default function LandingPage() {
               lineHeight: 1.6,
               marginBottom: '24px'
             }}>
-              Open the presentation workspace to find verses, read scripture, and control overlays in real time.
+              Search verses, read chapters, and send scripture straight to your screen.
             </p>
             <div style={{
               background: 'rgba(0, 0, 0, 0.3)',
@@ -171,7 +214,7 @@ export default function LandingPage() {
               lineHeight: 1.6,
               marginBottom: '24px'
             }}>
-              Open this display window on your presentation output monitor or load it directly as a transparent browser source in OBS.
+              Show verses on your projector screen or add this link as a transparent OBS browser source.
             </p>
             <div style={{
               background: 'rgba(0, 0, 0, 0.3)',
@@ -233,6 +276,100 @@ export default function LandingPage() {
         </div>
 
       </div>
+
+      {/* Offline Download & Setup Modal */}
+      {showOfflineModal && (
+        <div
+          onClick={() => setShowOfflineModal(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.72)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+            zIndex: 100,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '540px',
+              background: '#18181b',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '16px',
+              padding: '24px',
+              color: '#f3f4f6',
+              textAlign: 'left',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0 }}>Run Offline (No Internet)</h2>
+              <button
+                type="button"
+                onClick={() => setShowOfflineModal(false)}
+                aria-label="Close"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#a1a1aa',
+                  fontSize: '24px',
+                  cursor: 'pointer',
+                  lineHeight: 1,
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '14px', color: '#d4d4d8', lineHeight: 1.6 }}>
+              <div style={{ background: 'rgba(255,255,255,0.04)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                  <strong style={{ color: '#fff' }}>1. Download &amp; Extract</strong>
+                  <a
+                    href="https://github.com/nazarethsamuel36-max/WMBmessages/releases/download/v1.1.0/WMB-Bible-Offline.zip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      padding: '6px 12px',
+                      background: '#3182ce',
+                      color: '#fff',
+                      borderRadius: '6px',
+                      textDecoration: 'none',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    Download ZIP (~100 MB)
+                  </a>
+                </div>
+                <p style={{ margin: 0 }}>
+                  Downloads both <strong>Hindi-English Bible</strong> and <strong>WMB Messages</strong> in one folder. Extract it anywhere (Desktop, D: drive, or USB stick).
+                </p>
+              </div>
+
+              <div style={{ background: 'rgba(255,255,255,0.04)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                <strong style={{ color: '#fff', display: 'block', marginBottom: '6px' }}>2. Start Offline Server</strong>
+                <p style={{ margin: 0 }}>
+                  Double-click <strong>Start-WMB-Offline.bat</strong>. It starts WMB (<code>http://localhost:4173</code>) and Bible Dock (<code>http://localhost:4174</code>) automatically. Keep that window open while presenting.
+                </p>
+              </div>
+
+              <div style={{ background: 'rgba(255,255,255,0.04)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                <strong style={{ color: '#fff', display: 'block', marginBottom: '6px' }}>3. Connect OBS</strong>
+                <p style={{ margin: 0 }}>
+                  Open <code>http://localhost:4174</code> and use the <strong>Copy</strong> buttons to paste <code>/dock</code> and <code>/presentation</code> into OBS.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
